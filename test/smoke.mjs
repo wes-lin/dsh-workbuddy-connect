@@ -219,36 +219,19 @@ await checkAsync('the card exposes the check-in controls', async () => {
   assert.match(source, /CHECKIN_PATH[\s\S]{0,200}action:\s*"clear-logs"/)
 })
 
-await checkAsync('the account toolbar stays on one line', async () => {
-  // With flex-wrap the three buttons slid under the dropdown and the row read
-  // as two unrelated groups. The toolbar is nowrap and the actions are pinned
-  // to the right; assert the CSS rule AND that the markup uses it.
+await checkAsync('accounts use balance cards instead of manual switching', async () => {
   const { readFileSync } = await import('node:fs')
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
-  assert.match(source, /\.wb-row\.wb-row-nowrap\{[^}]*flex-wrap:\s*nowrap/)
-  const from = source.indexOf('wb-account-block')
-  const to = source.indexOf('auth?.accountRestricted', from)
-  assert.match(source.slice(from, to), /className:\s*"wb-row wb-row-nowrap"/)
+  assert.ok(source.includes('wb-account-balances'))
+  assert.ok(source.includes('wb-balance-value'))
+  assert.ok(source.includes('account.credits.total'))
+  assert.equal(source.includes('switchAccount'), false)
+  assert.equal(source.includes('removeCurrent()'), false)
 })
-
-await checkAsync('the account toolbar matches the Qoder pattern', async () => {
-  // One row holds: a labelled current-account dropdown, add, delete-current
-  // and clear-all — the same four operations Qoder offers for a PAT. The
-  // separate expandable account list was noise: the dropdown already selects,
-  // and the row already removes; a second list of the same two facts is gone.
+await checkAsync('account management retains add import export clear and per-row remove', async () => {
   const { readFileSync } = await import('node:fs')
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
-  const from = source.indexOf('wb-account-block')
-  const to = source.indexOf('auth?.accountRestricted', from)
-  const block = source.slice(from, to)
-  for (const token of ['h(Dropdown', 'L.addAccount)', 'L.removeCurrent', 'L.clearAll']) {
-    assert.ok(block.includes(token), `account toolbar is missing ${token}`)
-  }
-  assert.equal(block.includes('wb-account-list'), false, 'the redundant account list is still rendered')
-  // The handlers must actually exist and talk to the right route.
-  for (const fn of ['const switchAccount', 'const removeAccount', 'const removeCurrent', 'const clearAccounts']) {
-    assert.ok(source.includes(fn), `missing handler ${fn}`)
-  }
+  for (const token of ['L.addAccount)', 'L.importJSON', 'L.exportJSON', 'L.clearAll', 'removeAccount(account.hash)']) assert.ok(source.includes(token), token)
   assert.match(source, /clearAccounts[\s\S]{0,200}ACCOUNTS_PATH/)
 })
 
@@ -259,10 +242,10 @@ await checkAsync('the card keeps action buttons to the right of their row', asyn
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
   assert.match(source, /\.wb-row-actions\{[^}]*margin-left:\s*auto/)
   // Both rows actually use it, not just an orphan CSS rule.
-  const logout = source.indexOf('L.logout')
-  assert.ok(logout !== -1 && source.slice(logout - 400, logout).includes('wb-row-actions'))
+  const logout = source.indexOf('}, L.logout)')
+  assert.ok(logout !== -1 && source.slice(logout - 500, logout).includes('removeAccount(account.hash)'))
   const refresh = source.indexOf('L.refresh)')
-  assert.ok(refresh !== -1 && source.slice(refresh - 400, refresh).includes('wb-row-actions'))
+  assert.ok(refresh !== -1 && source.slice(source.lastIndexOf('h("div", { className: "wb-row-actions"', refresh), refresh).includes('wb-row-actions'))
 })
 await checkAsync('the catalog row no longer renders a source badge', async () => {
   // The live/saved badge with its timestamp sat between the label and the
@@ -280,7 +263,7 @@ await checkAsync('the account hint is short and names what is kept', async () =>
   // new account will not cost them the current one.
   const { readFileSync } = await import('node:fs')
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
-  assert.match(source, /addAccountHint:\s*"添加新账号，当前帐号会被保留"/)
+  assert.match(source, /addAccountHint:\s*"添加新账号，已有账号会被保留"/)
 })
 
 await checkAsync('the card offers a way to add an account while signed in', async () => {
@@ -303,13 +286,9 @@ await checkAsync('the card offers a way to add an account while signed in', asyn
   const around = block.slice(Math.max(0, label - 250), label)
   assert.match(around, /onClick:\s*\(\)\s*=>\s*void\s+beginLogin\(\)/, 'the add button does not start a login')
 
-  // Two or more accounts render the themed Dropdown, and its onChange must call
-  // switchAccount. An OS-native <select> would be a regression: its menu does not
-  // follow the DSH settings theme.
-  const switcher = block.indexOf('h(Dropdown')
-  assert.ok(switcher !== -1, 'two or more accounts do not render the themed switcher')
-  assert.match(block.slice(switcher, switcher + 600), /onChange:[\s\S]*switchAccount/, 'the switcher does not switch accounts')
-  assert.equal(block.includes('h("select"'), false, 'the account switcher reverted to a native select')
+  assert.ok(block.includes('wb-account-balances'), 'all accounts should be visible without a switch')
+  assert.equal(block.includes('switchAccount'), false)
+
 })
 
 await checkAsync('the clear route clears the downgrade copy too', async () => {
@@ -814,9 +793,8 @@ await checkAsync('a token refresh updates the active account copy too', async ()
     'the account copy was not refreshed; the next request will use the stale token')
 })
 
-await checkAsync('the credential store reads the active account', async () => {
-  // The store is what every request goes through, so activating an account has to
-  // change what resolve() returns — that is the whole mechanism of a switch.
+await checkAsync('the credential store rotates enabled accounts independently of the legacy pointer', async () => {
+  // The legacy pointer is compatibility-only; routing uses the enabled pool.
   const dir = makeTempDir()
   const store = new WorkBuddyCredentialStore({
     variant: WORKBUDDY_VARIANTS[0],
@@ -825,11 +803,10 @@ await checkAsync('the credential store reads the active account', async () => {
   })
   await store.accounts.save(credentialDocument({ uid: 'uid-one', accessToken: 'token-one' }))
   await store.accounts.save(credentialDocument({ uid: 'uid-two', accessToken: 'token-two' }))
-  assert.equal((await store.resolve()).accessToken, 'token-two')
+  assert.equal((await store.resolve()).accessToken, 'token-one')
   const first = (await store.accounts.list()).find(a => a.uidShort === 'uid-one')
   await store.accounts.activate(first.hash)
-  // No restart, no re-login: the very next resolve serves the other account.
-  assert.equal((await store.resolve()).accessToken, 'token-one')
+  assert.equal((await store.resolve()).accessToken, 'token-two')
 })
 await checkAsync('a pre-upgrade credential still resolves', async () => {
   // Upgrading must not sign anyone out. Before the account list existed the only
@@ -955,7 +932,7 @@ await checkAsync('the retained hints have no trailing period', async () => {
   // one-line settings hint reads as an unfinished sentence.
   const { readFileSync } = await import('node:fs')
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
-  assert.match(source, /checkInHint: "每天自动为每个账号领取 Buddy 加油站积分",/)
+  assert.match(source, /checkInHint: "每天自动为已启用账号领取 Buddy 加油站积分",/)
   assert.match(source, /maxWindowHint: "关闭时按上游的默认窗口发送请求（300K），开启时按最大窗口（1M）",/)
 })
 

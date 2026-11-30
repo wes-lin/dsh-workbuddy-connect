@@ -56,12 +56,32 @@ window.__ModuleLoader__.load({
       freeTag: "免费",
       paidTag: "需积分",
       modelCount: "个模型",
-      accounts: "当前账号",
-      removeCurrent: "删除当前",
+      importJSON: "导入 JSON",
+      exportJSON: "导出 JSON",
+      transferRisk: "JSON 含明文访问/刷新令牌，可直接访问账号。请勿分享、上传或提交版本库；仅从可信文件导入（最大 4 MB）。",
+      exportConfirm: "导出含明文访问/刷新令牌，可直接访问账号。仅保存到安全位置，切勿分享。继续？",
+      importDone: (n) => `已导入/更新 ${n} 个账号`,
+      fileTooLarge: "JSON 文件不能超过 4 MB",
+      accountDisabled: "已停用",
+      accountEnabled: "已启用",
+      enableAccount: "启用",
+      disableAccount: "停用",
+      accountsAndCredits: "账号与积分",
+      modelsAndContext: "模型与上下文",
+      noEnabledAccounts: "暂无已启用账号，请先启用账号。",
+      lastKnownCredits: "上次成功读取的余额",
+      clearConfirm: "清除这个版本的全部账号？所有登录信息会从本机删除。",
+      staleStatus: "状态更新失败，正在显示上次成功读取的数据。",
+      allCredits: "所有账号积分",
+      noAccounts: "暂无账号，请添加账号或导入 JSON。",
+      creditsUpdated: "更新于",
+      refreshCredits: "刷新积分",
+      rotationHint: "请求在已启用账号中自动轮询；积分不足时尝试其他账号，停用账号不参与新请求或自动签到",
+      accounts: "账号管理",
       clearAll: "清除全部",
       checkIn: "每日签到",
       checkInOn: "自动签到",
-      checkInHint: "每天自动为每个账号领取 Buddy 加油站积分",
+      checkInHint: "每天自动为已启用账号领取 Buddy 加油站积分",
       checkInTime: "签到时间（UTC+8）",
       checkInNow: "立即签到",
       checkInLogs: "签到日志",
@@ -74,13 +94,10 @@ window.__ModuleLoader__.load({
       checkInError: "签到失败",
       removeAccount: "移除",
       accountExpired: "已过期",
-      accountActive: "当前",
-      accountsCurrent: "当前账号",
       addAccount: "添加账号",
-      addAccountHint: "添加新账号，当前帐号会被保留",
-      accountSwitched: "已切换账号",
+      addAccountHint: "添加新账号，已有账号会被保留",
       accountRemoved: "已移除账号",
-      removeConfirm: "移除这个账号？它的登录信息会从本机删除。",
+      removeConfirm: "退出这个账号？它的登录信息会从本机删除，其他账号不受影响。",
       rateTag: "倍率",
       ctxTag: "上下文",
       imgTag: "图片",
@@ -135,12 +152,32 @@ window.__ModuleLoader__.load({
       freeTag: "free",
       paidTag: "uses credits",
       modelCount: "models",
-      accounts: "Current account",
-      removeCurrent: "Delete current",
+      importJSON: "Import JSON",
+      exportJSON: "Export JSON",
+      transferRisk: "JSON contains plaintext access/refresh tokens granting account access. Do not share, upload or commit it. Import trusted files only (max 4 MB).",
+      exportConfirm: "This export contains plaintext access/refresh tokens granting account access. Save it securely and never share it. Continue?",
+      importDone: (n) => `Imported/updated ${n} accounts`,
+      fileTooLarge: "JSON must not exceed 4 MB",
+      accountDisabled: "disabled",
+      accountEnabled: "enabled",
+      enableAccount: "Enable",
+      disableAccount: "Disable",
+      accountsAndCredits: "Accounts & credits",
+      modelsAndContext: "Models & context",
+      noEnabledAccounts: "No enabled accounts. Enable an account first.",
+      lastKnownCredits: "Last successfully read balance",
+      clearConfirm: "Clear all accounts for this edition? Their sign-ins will be deleted from this machine.",
+      staleStatus: "Status update failed. Showing the last successfully read data.",
+      allCredits: "All account credits",
+      noAccounts: "No accounts yet. Add an account or import JSON.",
+      creditsUpdated: "Updated",
+      refreshCredits: "Refresh credits",
+      rotationHint: "Requests rotate through enabled accounts and retry other accounts when credits run out. Disabled accounts are excluded from new requests and auto check-in.",
+      accounts: "Accounts",
       clearAll: "Clear all",
       checkIn: "Daily check-in",
       checkInOn: "Auto check-in",
-      checkInHint: "Claim the Buddy 加油站 credits for every account each day",
+      checkInHint: "Claim the Buddy 加油站 credits for enabled accounts each day",
       checkInTime: "Check-in time (UTC+8)",
       checkInNow: "Check in now",
       checkInLogs: "Check-in log",
@@ -153,13 +190,10 @@ window.__ModuleLoader__.load({
       checkInError: "Check-in failed",
       removeAccount: "Remove",
       accountExpired: "expired",
-      accountActive: "active",
-      accountsCurrent: "Active account",
       addAccount: "Add account",
-      addAccountHint: "Add another account; the current one is kept.",
-      accountSwitched: "Account switched",
+      addAccountHint: "Add another account; existing accounts are kept.",
       accountRemoved: "Account removed",
-      removeConfirm: "Remove this account? Its sign-in will be deleted from this machine.",
+      removeConfirm: "Sign out of this account? Its sign-in will be deleted from this machine; other accounts are kept.",
       rateTag: "rate",
       ctxTag: "ctx",
       imgTag: "image",
@@ -204,13 +238,12 @@ window.__ModuleLoader__.load({
       .wb-dot.wb-dot-load{background:var(--dsw-alias-state-warning-primary,#d98416)}
       .wb-body{padding:2px 16px 16px;display:flex;flex-direction:column;gap:14px}
       .wb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-      /* The account toolbar has to stay on ONE line: with flex-wrap the three
-         actions slid onto a second line under the dropdown, so the row read as
-         two unrelated groups. */
-      .wb-row.wb-row-nowrap{flex-wrap:nowrap;min-width:0}
-      .wb-row-nowrap .wb-account-label{flex:none}
-      .wb-row-nowrap .wb-dd{flex:0 1 auto;min-width:120px;max-width:280px}
-      .wb-row-nowrap .wb-row-actions{flex:none;white-space:nowrap}
+      .wb-section{border:.5px solid var(--dsw-alias-border-l2,#dedee3);border-radius:var(--dsw-radius-md,8px);min-width:0}
+      .wb-section>summary{padding:12px;font-size:13px;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+      .wb-section>summary:hover{background:var(--dsw-alias-interactive-bg-hover,#f1f1f3)}
+      .wb-section>summary:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,#4176e6);outline-offset:-2px}
+      .wb-section-body{padding:0 12px 12px;min-width:0}
+      .wb-section-body>.wb-row:first-child{padding-top:2px}
       .wb-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
       .wb-label{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary,#74747c)}
       .wb-badge{font-size:11px;padding:2px 8px;border-radius:99px;border:.5px solid var(--dsw-alias-border-l2,#dedee3);color:var(--dsw-alias-label-secondary,#74747c);white-space:nowrap}
@@ -275,13 +308,46 @@ window.__ModuleLoader__.load({
       .wb-button.wb-danger:hover{background:var(--dsw-alias-interactive-bg-hover,#f1f1f3)}
       .wb-quota{display:flex;flex-direction:column;gap:6px}
       .wb-quota-row{display:flex;align-items:center;gap:8px;font-size:12px}
+      .wb-account-balances{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+      .wb-balance-card{border:.5px solid var(--dsw-alias-border-l2,#dedee3);border-radius:var(--dsw-radius-md,8px);padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+      .wb-balance-card .wb-account-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+      .wb-balance-value{font-size:22px;font-weight:600;margin:8px 0;display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}
+      .wb-balance-label{font-size:12px;font-weight:400;color:var(--dsw-alias-label-secondary)}
+      .wb-balance-ready{color:var(--dsw-alias-state-business-primary)}
+      .wb-balance-low{color:var(--dsw-alias-state-warning-primary)}
+      .wb-balance-empty,.wb-balance-error{color:var(--dsw-alias-state-error-primary)}
+      .wb-balance-muted{color:var(--dsw-alias-label-tertiary)}
+      .wb-balance-meter{height:4px;background:var(--dsw-alias-bg-layer-2);border-radius:999px;overflow:hidden;margin:6px 0}
+      .wb-balance-meter>span{display:block;height:100%;background:currentColor}
+      .wb-balance-value .wb-note{font-weight:400}
+      .wb-switch-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
+      .wb-switch{appearance:none;box-sizing:border-box;position:relative;width:34px;height:20px;margin:0;border:1px solid var(--dsw-alias-border-l4);border-radius:999px;background:var(--dsw-alias-bg-layer-2);cursor:pointer;flex:none}
+      .wb-switch::before{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--dsw-alias-label-secondary);transition:transform .15s}
+      .wb-switch:checked{background:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary)}
+      .wb-switch:checked::before{transform:translateX(14px);background:var(--dsw-alias-bg-layer-1)}
+      .wb-switch:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:3px}
+      .wb-switch:disabled{opacity:.5;cursor:default}
+      @media(prefers-reduced-motion:reduce){.wb-switch::before{transition:none}}
+      .wb-dd-option[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
       .wb-bar{flex:1;height:6px;border-radius:99px;background:var(--dsw-alias-border-l2,#dedee3);overflow:hidden}
       .wb-bar span{display:block;height:100%;background:var(--dsw-alias-state-business-primary,#4176e6)}
       .wb-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dsw-alias-label-secondary,#74747c);cursor:pointer}
       .wb-check input{accent-color:var(--dsw-alias-state-business-primary,#4176e6)}
       .wb-link{color:var(--dsw-alias-state-business-primary,#4176e6);text-decoration:none;cursor:pointer}
+      @media(max-width:480px){.wb-config-row{flex-wrap:wrap;gap:8px}.wb-row-actions{max-width:100%;margin-left:0}.wb-input{min-width:100px}.wb-checkin-log{flex-wrap:wrap}.wb-balance-card .wb-row-actions{width:100%}.wb-model{flex-wrap:wrap}.wb-model-id{max-width:100%}}
       @media(prefers-reduced-motion:reduce){.wb-chev{transition:none}}
     `;
+
+    // Low means at most 10% of a known package total.
+    const creditTone = (account) => {
+      if (account.enabled === false) return "muted"
+      if (account.creditsError) return "error"
+      const total = account.credits?.total
+      if (!Number.isFinite(total)) return "muted"
+      if (total <= 0) return "empty"
+      const size = account.credits?.totalSize
+      return Number.isFinite(size) && size > 0 && total / size <= 0.1 ? "low" : "ready"
+    }
 
     const timeText = (ms) => {
       if (typeof ms !== "number" || !Number.isFinite(ms) || ms <= 0) return ""
@@ -341,6 +407,7 @@ window.__ModuleLoader__.load({
       const current = options.find((option) => option.value === value)
       const choose = (index) => {
         const option = options[index]
+        if (option?.disabled) return
         if (option !== undefined) onChange(option.value)
         setOpen(false)
         setActive(-1)
@@ -396,6 +463,7 @@ window.__ModuleLoader__.load({
             id: `${listId}-${index}`,
             role: "option",
             "aria-selected": option.value === value,
+            "aria-disabled": option.disabled === true,
             className: `wb-dd-option${option.value === value ? " wb-dd-selected" : ""}${index === active ? " wb-dd-active" : ""}`,
             onPointerEnter: () => setActive(index),
             onClick: () => choose(index),
@@ -446,9 +514,11 @@ window.__ModuleLoader__.load({
     function VariantSection(props) {
       const { provider, status, load, loading } = props
       const [busy, setBusy] = React.useState(false)
+      const [accountBusy, setAccountBusy] = React.useState({})
       const [notice, setNotice] = React.useState(null)
       const [query, setQuery] = React.useState("")
       const [login, setLogin] = React.useState(null)
+      const fileInput = React.useRef(null)
       const mounted = React.useRef(true)
       React.useEffect(() => {
         mounted.current = true
@@ -457,8 +527,9 @@ window.__ModuleLoader__.load({
 
       const variant = status?.variants?.[provider]
 
-      const post = React.useCallback(async (path, body, key) => {
-        setBusy(true)
+      const post = React.useCallback(async (path, body, key, hash) => {
+        if (hash) setAccountBusy((current) => ({ ...current, [hash]: body.action === "set-enabled" && !body.enabled ? "disable" : body.action }))
+        else setBusy(true)
         setNotice(null)
         try {
           const res = await fetch(path, {
@@ -466,14 +537,16 @@ window.__ModuleLoader__.load({
             headers: { "content-type": "application/json", "x-dsh-workbuddy-connect-key": key ?? "" },
             body: JSON.stringify(body),
           })
-          if (!res.ok) throw new Error(String(res.status))
-          await load()
+          const doc = res.status === 204 ? null : await res.json().catch(() => null)
+          if (!res.ok || doc?.ok === false || doc?.status === "error") throw new Error(doc?.error ?? `${L.failed} (${res.status})`)
+          await load({ silent: !!hash })
           return true
-        } catch {
-          setNotice(L.failed)
+        } catch (error) {
+          setNotice(error.message ?? L.failed)
           return false
         } finally {
-          setBusy(false)
+          if (hash) setAccountBusy((current) => ({ ...current, [hash]: false }))
+          else setBusy(false)
         }
       }, [load])
 
@@ -559,6 +632,47 @@ window.__ModuleLoader__.load({
         return () => { cancelled = true; clearInterval(timer) }
       }, [login, provider, status, load])
 
+      const importJSON = async (event) => {
+        const file = event.target.files?.[0]
+        event.target.value = ""
+        if (!file) return
+        if (file.size > 4 * 1024 * 1024) { setNotice(L.fileTooLarge); return }
+        setBusy(true); setNotice(null)
+        try {
+          let document
+          try { document = JSON.parse(await file.text()) } catch { throw new Error(L.failed + ": invalid JSON") }
+          const res = await fetch(ACCOUNTS_PATH, {
+            method: "POST", cache: "no-store",
+            headers: { "content-type": "application/json", "x-dsh-workbuddy-connect-key": status?.accountsKey ?? "" },
+            body: JSON.stringify({ action: "import-json", provider, document }),
+          })
+          const doc = await res.json().catch(() => null)
+          if (!res.ok || doc?.ok !== true) throw new Error(doc?.error ?? L.failed)
+          await load()
+          if (mounted.current) setNotice(L.importDone(doc.imported))
+        } catch (error) { if (mounted.current) setNotice(error.message ?? L.failed) }
+        finally { if (mounted.current) setBusy(false) }
+      }
+      const exportJSON = async () => {
+        if (!window.confirm(L.exportConfirm)) return
+        setBusy(true); setNotice(null)
+        try {
+          const res = await fetch(ACCOUNTS_PATH, {
+            method: "POST", cache: "no-store",
+            headers: { "content-type": "application/json", "x-dsh-workbuddy-connect-key": status?.accountsKey ?? "" },
+            body: JSON.stringify({ action: "export-json", provider }),
+          })
+          const doc = await res.json().catch(() => null)
+          if (!res.ok || doc?.ok !== true) throw new Error(doc?.error ?? L.failed)
+          const url = URL.createObjectURL(new Blob([JSON.stringify(doc.document, null, 2) + "\n"], { type: "application/json" }))
+          const link = document.createElement("a")
+          try {
+            link.href = url; link.download = `${doc.document.channel}-accounts.json`; link.click()
+          } finally { URL.revokeObjectURL(url) }
+        } catch (error) { if (mounted.current) setNotice(error.message ?? L.failed) }
+        finally { if (mounted.current) setBusy(false) }
+      }
+
       const auth = variant?.auth
       const catalog = variant?.catalog
       const models = Array.isArray(catalog?.models) ? catalog.models : []
@@ -570,108 +684,76 @@ window.__ModuleLoader__.load({
       // Guarded: an older host does not send this field at all, and the card must
       // keep working against one. Declared before the handlers below, which read it.
       const accounts = Array.isArray(variant?.accounts) ? variant.accounts : []
+      const hasEnabledAccounts = accounts.some((account) => account.enabled !== false)
+      const setAccountEnabled = (hash, enabled) => post(ACCOUNTS_PATH, { action: "set-enabled", provider, hash, enabled }, status?.accountsKey, hash)
       const checkIn = variant?.checkIn
       const setCheckIn = (patch) => post(CHECKIN_PATH, { action: "set", provider, ...patch }, status?.checkInKey)
-      /** Make a stored account active. The server refreshes catalog and credits. */
-      const switchAccount = (hash) => post(ACCOUNTS_PATH, { action: "activate", provider, hash }, status?.accountsKey)
-      /** Forget one account. Removing the active one promotes another server-side. */
-      const removeAccount = (hash) => post(ACCOUNTS_PATH, { action: "remove", provider, hash }, status?.accountsKey)
-      /** Delete the active account; server promotes another if one is left. */
-      const removeCurrent = () => {
-        const current = accounts.find((a) => a.active) ?? accounts[0]
-        return current ? removeAccount(current.hash) : Promise.resolve(false)
+      /** Sign out exactly the chosen account; other accounts are kept. */
+      const removeAccount = (hash) => {
+        if (!window.confirm(L.removeConfirm)) return Promise.resolve(false)
+        return post(ACCOUNTS_PATH, { action: "logout-account", provider, hash }, status?.accountsKey, hash)
       }
       /** Clear every account of this edition (never the other realm). */
-      const clearAccounts = () => post(ACCOUNTS_PATH, { action: "clear", provider }, status?.accountsKey)
-      const credits = variant?.credits
-      const creditAccounts = Array.isArray(credits?.accounts) ? credits.accounts : []
-      const creditTotal = credits?.totalSize ?? creditAccounts.reduce((sum, a) => sum + (Number(a.size) || 0), 0)
+      const clearAccounts = () => {
+        if (!window.confirm(L.clearConfirm)) return Promise.resolve(false)
+        return post(ACCOUNTS_PATH, { action: "clear", provider }, status?.accountsKey)
+      }
 
       return h(React.Fragment, null,
-        h("div", null,
-          h("div", { className: "wb-row" },
-            h("span", { className: "wb-label" }, auth?.state === "signed-in" ? L.signedIn : L.signedOut),
-            auth?.state === "signed-in"
-              ? h("span", { className: "wb-badge wb-good" }, auth.nickname ?? variant?.appName)
-              : null,
-            h("div", { className: "wb-row-actions" },
-              auth?.state === "signed-in"
-                ? h(React.Fragment, null,
-                    h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void post(AUTH_PATH, { action: "logout", provider }, status.authKey) }, L.logout),
-                    // The desktop app can rotate its session behind the plugin's
-                    // back, so this stays reachable while signed in.
-                    variant?.desktopAvailable === true
-                      ? h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void importDesktop() }, L.importDesktop)
-                      : null)
-                : h(React.Fragment, null,
-                    h("button", { type: "button", className: "wb-button wb-primary", disabled: busy, onClick: () => void beginLogin() }, L.signIn),
-                    variant?.desktopAvailable === true
-                      ? h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void importDesktop() }, L.importDesktop)
-                      : null))),
-          auth?.state === "signed-in" ? h("div", { className: "wb-note", style: { marginTop: 4 } },
-            [auth.domain ? `${L.domain}: ${auth.domain}` : null, auth.expiresAt ? ` · ${L.expires}: ${timeText(auth.expiresAt)}` : null].filter(Boolean).join("")) : null,
-          // The account area.
-          //
-          // Shaped after the DSH settings rows the usage dashboard uses: a title,
-          // a description, and one control — because that is where this card
-          // lives and a row that does not match its neighbours reads as an
-          // embedded widget rather than part of the page.
-          //
-          // The switcher is a select, not a list of buttons: with two accounts a
-          // list is noisy, and with five it is unusable. "Add account" is always
-          // available, including while signed in — that is the only way a second
-          // account can ever get in here, and hiding it while signed in was the
-          // reason there was no way to add one at all.
-          // Account toolbar, in the same shape Qoder uses for its PATs: a
-          // labelled dropdown naming the active account, then add / delete
-          // current / clear all. The token is an account credential here rather
-          // than a PAT, but the management operations are the same four.
-          // Both editions render this identical block — only the realm's account
-          // list behind it differs.
+        h("details", { className: "wb-section", open: true },
+          h("summary", null, L.accountsAndCredits),
+          h("div", { className: "wb-section-body" },
+          variant?.desktopAvailable === true ? h("div", { className: "wb-row" },
+             h("div", { className: "wb-row-actions" }, h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void importDesktop() }, L.importDesktop))) : null,
+           // All saved accounts are visible; enabled accounts form the request pool.
           h("div", { className: "wb-account-block" },
-            h("div", { className: "wb-row wb-row-nowrap" },
-              h("span", { className: "wb-label wb-account-label" },
-                h("span", { className: "wb-dot wb-dot-on", "aria-hidden": "true" }),
-                L.accounts),
-              accounts.length > 0
-                ? h(Dropdown, {
-                    label: L.accounts,
-                    value: (accounts.find((a) => a.active) ?? accounts[0]).hash,
-                    disabled: busy,
-                    options: accounts.map((account) => ({
-                      value: account.hash,
-                      label: `${account.nickname ?? account.uidShort}${account.expired ? ` · ${L.accountExpired}` : ""}`,
-                    })),
-                    onChange: (hash) => void switchAccount(hash),
-                  })
-                : h("span", { className: "wb-config-value" }, "—"),
+            h("div", { className: "wb-row" },
+              h("span", { className: "wb-label" }, L.accounts),
               h("div", { className: "wb-row-actions" },
-                h("button", {
-                  type: "button",
-                  className: "wb-button",
-                  disabled: busy,
-                  onClick: () => void beginLogin(),
-                }, L.addAccount),
-                accounts.length > 0
-                  ? h("button", {
-                      type: "button",
-                      className: "wb-button",
-                      disabled: busy,
-                      onClick: () => void removeCurrent(),
-                    }, L.removeCurrent)
-                  : null,
-                accounts.length > 0
-                  ? h("button", {
-                      type: "button",
-                      className: "wb-button",
-                      disabled: busy,
-                      onClick: () => void clearAccounts(),
-                    }, L.clearAll)
-                  : null)),
-            h("div", { className: "wb-note", style: { margin: "4px 0 0" } }, L.addAccountHint)),
-          // Daily check-in, in the same settings-row shape Qoder uses. The
-          // schedule is opt-in: no claim is made until the user enables it.
-          auth?.state === "signed-in" ? h("div", { className: "wb-checkin" },
+                h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void beginLogin() }, L.addAccount),
+                h("input", { type: "file", accept: ".json,application/json", ref: fileInput, hidden: true, onChange: (event) => void importJSON(event) }),
+                h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => fileInput.current?.click() }, L.importJSON),
+                h("button", { type: "button", className: "wb-button", disabled: busy || accounts.length === 0, onClick: () => void exportJSON() }, L.exportJSON),
+                h("button", { type: "button", className: "wb-button", disabled: busy || accounts.length === 0, onClick: () => void clearAccounts() }, L.clearAll))),
+            h("div", { className: "wb-note", style: { marginTop: 4 } }, L.addAccountHint),
+            h("div", { className: "wb-row", style: { marginTop: 12 } },
+              h("span", { className: "wb-label" }, L.allCredits),
+              h("div", { className: "wb-row-actions" }, h("button", { type: "button", className: "wb-button", disabled: busy || !hasEnabledAccounts, onClick: () => void post(ACCOUNTS_PATH, { action: "refresh-credits", provider }, status?.accountsKey) }, busy ? L.refreshing : L.refreshCredits))),
+            h("div", { className: "wb-account-balances" },
+              accounts.length === 0 ? h("div", { className: "wb-note", style: { padding: 10 } }, L.noAccounts) :
+              accounts.map((account) => h("div", { key: account.hash, className: "wb-balance-card" },
+                h("div", { className: "wb-row" },
+                  h("span", { className: "wb-account-name" }, account.nickname || account.uidShort),
+                  account.expired ? h("span", { className: "wb-badge" }, L.accountExpired) : null,
+                  h("div", { className: "wb-row-actions" },
+                    h("button", { type: "button", className: "wb-button", disabled: busy || !!accountBusy[account.hash] || account.enabled === false, "aria-label": `${L.refreshCredits} ${account.nickname || account.uidShort}`, onClick: () => void post(ACCOUNTS_PATH, { action: "refresh-credits", provider, hash: account.hash }, status?.accountsKey, account.hash) }, accountBusy[account.hash] === "refresh-credits" || accountBusy[account.hash] === "set-enabled" ? L.refreshing : L.refreshCredits),
+                    h("label", { className: "wb-switch-label" },
+                      h("input", { type: "checkbox", role: "switch", className: "wb-switch", checked: account.enabled !== false, "aria-checked": account.enabled !== false, disabled: busy || !!accountBusy[account.hash], title: `${L.enableAccount} ${account.nickname || account.uidShort}`, "aria-label": `${L.enableAccount} ${account.nickname || account.uidShort}`, onChange: (event) => void setAccountEnabled(account.hash, event.target.checked) })),
+                    h("button", { type: "button", className: "wb-button wb-danger", disabled: busy || !!accountBusy[account.hash], "aria-label": `${L.logout} ${account.nickname || account.uidShort}`, onClick: () => void removeAccount(account.hash) }, L.logout))),
+                h("div", { className: `wb-balance-value wb-balance-${creditTone(account)}` },
+                  h("span", { className: "wb-balance-label" }, `${L.creditsRemain} `),
+                  account.credits && Number.isFinite(account.credits.total) ? account.credits.total : "—",
+                  account.credits && Number.isFinite(account.credits.totalSize) ? h("span", { className: "wb-note" }, ` / ${account.credits.totalSize}`) : null),
+                account.credits && Number.isFinite(account.credits.totalSize) && account.credits.totalSize > 0 ? h("div", { className: `wb-balance-meter wb-balance-${creditTone(account)}`, "aria-hidden": "true" }, h("span", { style: { width: Math.max(0, Math.min(100, account.credits.total / account.credits.totalSize * 100)) + "%" } })) : null,
+                account.creditsError ? h("div", { className: "wb-error" }, `${L.creditsError}${account.creditsError}`,
+                  account.credits ? h("div", { className: "wb-note" }, L.lastKnownCredits) : null) : null,
+                !account.credits && !account.creditsError ? h("div", { className: "wb-note" }, account.enabled === false ? L.accountDisabled : L.creditsNone) : null,
+                account.creditsUpdatedAtMs ? h("div", { className: "wb-note" }, `${L.creditsUpdated}: ${timeText(account.creditsUpdatedAtMs)}`) : null))),
+            h("div", { className: "wb-note", style: { marginTop: 6 } }, L.rotationHint),
+            h("div", { className: "wb-note", style: { marginTop: 4 } }, L.transferRisk)),
+          auth?.accountRestricted ? h("div", { className: "wb-error", style: { marginTop: 4 } },
+            L.accountRestricted,
+            h("div", { className: "wb-note", style: { marginTop: 2 } }, String(auth.accountRestricted))) : null,
+          auth?.sessionStale === true && !auth?.accountRestricted ? h("div", { className: "wb-error", style: { marginTop: 4 } }, L.sessionStale) : null,
+          accounts.length === 0 ? h("div", { className: "wb-note", style: { marginTop: 4 } }, L.signedOutHint) : !hasEnabledAccounts ? h("div", { className: "wb-note", style: { marginTop: 4 } }, L.noEnabledAccounts) : null,
+          auth?.reason ? h("div", { className: "wb-error", style: { marginTop: 4 } }, auth.reason) : null,
+          login ? h("div", { className: "wb-row", style: { marginTop: 8 } },
+            h("span", { className: "wb-note" }, L.waiting),
+            h("a", { className: "wb-link", href: login.url, target: "_blank", rel: "noreferrer" }, L.openLogin)) : null)),
+        // Settings stay reachable even when every saved account is disabled.
+        accounts.length > 0 ? h("details", { className: "wb-section" },
+          h("summary", null, L.checkIn),
+          h("div", { className: "wb-section-body" },
             h("div", { className: "wb-config-row" },
               h("div", { className: "wb-config-label" },
                 h("div", { className: "wb-config-title" }, L.checkIn),
@@ -698,7 +780,7 @@ window.__ModuleLoader__.load({
                 h("button", {
                   type: "button",
                   className: "wb-button",
-                  disabled: busy,
+                  disabled: busy || !hasEnabledAccounts,
                   onClick: () => void post(CHECKIN_PATH, { action: "now", provider }, status?.checkInKey),
                 }, L.checkInNow))),
             Array.isArray(checkIn?.record?.logs) && checkIn.record.logs.length > 0
@@ -720,25 +802,18 @@ window.__ModuleLoader__.load({
                       h("span", { className: "wb-note" }, new Date(log.timestamp).toLocaleString("zh-CN", { hour12: false })),
                       h("span", { className: `wb-badge${log.status === "claimed" ? " wb-free" : ""}` }, checkInStatusText(log)),
                       h("span", { className: "wb-account-name" }, log.account?.nickname ?? log.account?.uidShort ?? "")))))
-              : null)
-          : null,
-          auth?.accountRestricted ? h("div", { className: "wb-error", style: { marginTop: 4 } },
-            L.accountRestricted,
-            h("div", { className: "wb-note", style: { marginTop: 2 } }, String(auth.accountRestricted))) : null,
-          auth?.sessionStale === true && !auth?.accountRestricted ? h("div", { className: "wb-error", style: { marginTop: 4 } }, L.sessionStale) : null,
-          auth?.state !== "signed-in" ? h("div", { className: "wb-note", style: { marginTop: 4 } }, L.signedOutHint) : null,
-          auth?.reason ? h("div", { className: "wb-error", style: { marginTop: 4 } }, auth.reason) : null,
-          login ? h("div", { className: "wb-row", style: { marginTop: 8 } },
-            h("span", { className: "wb-note" }, L.waiting),
-            h("a", { className: "wb-link", href: login.url, target: "_blank", rel: "noreferrer" }, L.openLogin)) : null),
-        variant?.auth?.state === "signed-in" ? h("div", null,
+              : h("div", { className: "wb-note", style: { marginTop: 8 } }, L.checkInEmpty),
+            !hasEnabledAccounts ? h("div", { className: "wb-note", style: { marginTop: 8 } }, L.noEnabledAccounts) : null)) : null,
+        accounts.length > 0 ? h("details", { className: "wb-section" },
+          h("summary", null, L.modelsAndContext),
+          h("div", { className: "wb-section-body" },
           h("div", { className: "wb-row" },
             h("span", { className: "wb-label" }, L.catalog),
             h("div", { className: "wb-row-actions" },
               // The source/timestamp badge is deliberately gone: it duplicated
               // information and took the whole row hostage. Only the action stays.
-              h("button", { type: "button", className: "wb-button", disabled: busy || loading, onClick: () => void post(MODELS_PATH, { action: "refresh", provider }, status.modelsKey) }, loading ? L.refreshing : L.refresh))),
-          catalog.error ? h("div", { className: "wb-error", style: { marginTop: 4 } }, L.catalogError + catalog.error) : null,
+              h("button", { type: "button", className: "wb-button", disabled: busy || loading || !hasEnabledAccounts, onClick: () => void post(MODELS_PATH, { action: "refresh", provider }, status.modelsKey) }, loading ? L.refreshing : L.refresh))),
+          catalog?.error ? h("div", { className: "wb-error", style: { marginTop: 4 } }, L.catalogError + catalog.error) : null,
           h("div", { className: "wb-row", style: { marginTop: 6 } },
             h("label", { className: "wb-check" },
               h("input", {
@@ -762,25 +837,9 @@ window.__ModuleLoader__.load({
               : shown.map((m) => modelRow(m, { busy, setModelEnabled }))),
           h("div", { className: "wb-row", style: { marginTop: 6 } },
             h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void setAllEnabled(true) }, L.enableAll),
-            h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void setAllEnabled(false) }, L.disableAll))) : null,
-        variant?.auth?.state === "signed-in" ? h("div", null,
-          h("div", { className: "wb-row" },
-            h("span", { className: "wb-label" }, L.credits),
-            variant?.creditsError ? h("span", { className: "wb-badge" }, L.creditsError + variant.creditsError) : null),
-          credits && creditAccounts.length > 0 ? h("div", { className: "wb-quota", style: { marginTop: 6 } },
-            creditAccounts.map((a, i) => {
-              const size = Number(a.size) || 0
-              const remain = Number(a.remain) || 0
-              const pct = size > 0 ? Math.max(0, Math.min(100, Math.round((remain / size) * 100))) : 0
-              return h("div", { key: `${a.packageName}-${i}`, className: "wb-quota-row" },
-                h("span", { style: { minWidth: 96, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, title: a.packageName }, a.packageName),
-                h("span", { className: "wb-bar" }, h("span", { style: { width: `${pct}%` } })),
-                h("span", { style: { whiteSpace: "nowrap" } }, `${remain} / ${size}`),
-                a.packageEndTime ? h("span", { className: "wb-note" }, `${L.creditsEnd} ${a.packageEndTime}`) : null)
-            }),
-            creditTotal > 0 ? h("div", { className: "wb-note" }, `${L.creditsTotal}: ${creditTotal}`) : null)
-            : credits ? h("div", { className: "wb-note" }, L.creditsNone) : null) : null,
-        notice ? h("div", { className: "wb-error" }, notice) : null)
+            h("button", { type: "button", className: "wb-button", disabled: busy, onClick: () => void setAllEnabled(false) }, L.disableAll)),
+          !hasEnabledAccounts ? h("div", { className: "wb-note", style: { marginTop: 8 } }, L.noEnabledAccounts) : null)) : null,
+        notice ? h("div", { className: "wb-error", role: "status", "aria-live": "polite" }, notice) : null)
     }
 
     /**
@@ -802,8 +861,8 @@ window.__ModuleLoader__.load({
         return () => { mounted.current = false }
       }, [])
 
-      const load = React.useCallback(async () => {
-        setLoading(true)
+      const load = React.useCallback(async (options = {}) => {
+        if (!options.silent) setLoading(true)
         try {
           const res = await fetch(STATUS_PATH, { headers: { accept: "application/json" } })
           if (!res.ok) throw new Error(String(res.status))
@@ -814,7 +873,7 @@ window.__ModuleLoader__.load({
         } catch {
           if (mounted.current) setLoadError(L.errorLoad)
         } finally {
-          if (mounted.current) setLoading(false)
+          if (mounted.current && !options.silent) setLoading(false)
         }
       }, [])
 
@@ -838,7 +897,7 @@ window.__ModuleLoader__.load({
             h("span", { className: "wb-title" }, L.title),
             h("div", { className: "wb-sub" }, L.subtitle)),
           variant?.auth?.state === "signed-in"
-            ? h("span", { className: "wb-badge wb-good" }, variant.auth.nickname ?? variant.displayName)
+            ? h("span", { className: "wb-badge wb-good" }, variant.displayName)
             : status
               ? h("span", { className: "wb-badge" }, L.signedOut)
               : null,
@@ -851,7 +910,7 @@ window.__ModuleLoader__.load({
             h("button", { type: "button", role: "tab", className: "wb-tab", "aria-selected": active === "workbuddy", onClick: () => setActive("workbuddy") },
               h("span", { className: dotClass(status?.variants?.["workbuddy"]), "aria-hidden": "true" }),
               h("span", null, L.tabCN))),
-          loadError && !status ? h("div", { className: "wb-error" }, loadError, " ", h("button", { type: "button", className: "wb-button", onClick: () => void load() }, L.retry)) : null,
+          loadError ? h("div", { className: "wb-error" }, status ? L.staleStatus : loadError, " ", h("button", { type: "button", className: "wb-button", disabled: loading, onClick: () => void load() }, L.retry)) : null,
           status ? h(VariantSection, { key: active, provider: active, status, load, loading }) : h("div", { className: "wb-note" }, loading ? "…" : "—")) : null)
     }
 
